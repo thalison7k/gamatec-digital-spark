@@ -45,7 +45,19 @@
           vlibras.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
           vlibras.async = true;
           vlibras.onload = function () {
-            try { new window.VLibras.Widget('https://vlibras.gov.br/app'); } catch (e) {}
+            try {
+              new window.VLibras.Widget('https://vlibras.gov.br/app');
+              setTimeout(function () {
+                var access = window.VLibrasWidget && window.VLibrasWidget.access;
+                if (!access) return;
+                access.style.setProperty('top', 'auto', 'important');
+                access.style.setProperty('bottom', '140px', 'important');
+                access.style.setProperty('right', '12px', 'important');
+                access.style.setProperty('z-index', '40', 'important');
+                access.style.setProperty('transform', 'scale(0.7)', 'important');
+                access.style.setProperty('transform-origin', 'bottom right', 'important');
+              }, 100);
+            } catch (e) {}
           };
           document.body.appendChild(vlibras);
 
