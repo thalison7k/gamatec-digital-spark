@@ -93,7 +93,9 @@ const ProjectDetails = () => {
     setUploading(true);
 
     try {
-      const filePath = `${user.id}/${id}/${Date.now()}_${selectedFile.name}`;
+      // Path starts with the project id so the storage policies (which match the
+      // first folder against a project the user owns) accept it.
+      const filePath = `${id}/${user.id}/${Date.now()}_${selectedFile.name}`;
       const { error: uploadError } = await supabase.storage
         .from("project-materials")
         .upload(filePath, selectedFile);
@@ -282,7 +284,7 @@ const ProjectDetails = () => {
                   <div key={m.id} className="flex items-center gap-3 p-3 rounded-lg bg-muted/50 border border-border/50 text-sm">
                     <FileText className="h-4 w-4 text-primary shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <p className="truncate font-medium">{m.file_name}</p>
+                      <p className="truncate font-semibold text-foreground">{m.file_name}</p>
                       <p className="text-xs text-muted-foreground">
                         {format(new Date(m.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR })}
                         {m.file_type && ` • ${m.file_type}`}
@@ -292,9 +294,12 @@ const ProjectDetails = () => {
                       )}
                     </div>
                     <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8"
+                      variant="outline"
+                      size="sm"
+                      className="h-9 shrink-0 gap-1.5 border-primary/60 bg-primary/15 text-primary hover:bg-primary/30 hover:text-white font-semibold text-xs shadow-[0_0_12px_hsl(var(--primary)/0.25)]"
+                      title="Baixar arquivo"
+                      aria-label={`Baixar ${m.file_name}`}
+                      data-voice="Baixar arquivo"
                       onClick={async () => {
                         const { data } = await supabase.storage
                           .from("project-materials")
@@ -306,7 +311,8 @@ const ProjectDetails = () => {
                         }
                       }}
                     >
-                      <Download className="h-3.5 w-3.5" />
+                      <Download className="h-4 w-4" />
+                      <span className="hidden sm:inline">Baixar</span>
                     </Button>
                   </div>
                 ))}

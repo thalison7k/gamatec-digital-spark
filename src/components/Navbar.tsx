@@ -182,7 +182,7 @@ export const Navbar = () => {
                 <button
                   key={id}
                   onClick={() => handleSectionClick(id)}
-                  className="navlink-3d flex items-center gap-3 px-3 py-3 rounded-lg text-base font-medium text-foreground/80 hover:text-primary hover:bg-primary/10 transition-all border border-transparent hover:border-primary/30"
+                  className="navlink-3d flex items-center gap-3 px-3 py-3 rounded-lg text-base font-medium text-foreground hover:text-primary hover:bg-primary/10 transition-all border border-transparent hover:border-primary/30"
                   style={{ animationDelay: `${i * 60}ms` }}
                 >
                   <Icon className="h-5 w-5 text-primary" />
@@ -193,7 +193,7 @@ export const Navbar = () => {
               {user && (
                 <>
                   <div className="my-3 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-                  <p className="px-3 text-[10px] uppercase tracking-wider text-cyan-300/70 font-bold mb-1">
+                  <p className="px-3 text-[10px] uppercase tracking-wider text-cyan-300 font-bold mb-1">
                     Conta
                   </p>
                   <button
@@ -242,7 +242,7 @@ export const Navbar = () => {
             <Button
               variant="ghost"
               size="sm"
-              className="text-muted-foreground hover:text-primary gap-2"
+              className="text-foreground/90 hover:text-primary gap-2"
               onClick={() => { play("click"); navigate("/dashboard"); }}
               onMouseEnter={() => play("hover")}
               data-voice="Painel"
@@ -256,7 +256,7 @@ export const Navbar = () => {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="menu-trigger-3d rounded-full h-9 w-9 p-0 overflow-hidden border border-border/50 hover:border-primary hover:shadow-[0_0_12px_hsl(var(--primary)/0.3)] transition-all"
+                  className="menu-trigger-3d rounded-full h-9 w-9 p-0 overflow-hidden border-2 border-primary/60 bg-primary/15 hover:border-primary hover:bg-primary/25 hover:shadow-[0_0_14px_hsl(var(--primary)/0.45)] transition-all"
                   onMouseEnter={() => play("hover")}
                   aria-label="Abrir menu"
                 >
@@ -266,7 +266,7 @@ export const Navbar = () => {
                       alt={profile?.full_name || "Avatar"}
                       referrerPolicy="no-referrer"
                     />
-                    <AvatarFallback className="bg-primary/10 text-primary text-xs font-bold">
+                    <AvatarFallback className="bg-gradient-to-br from-primary to-accent text-white text-xs font-bold">
                       {getInitials(profile?.full_name, user.email)}
                     </AvatarFallback>
                   </Avatar>
@@ -275,50 +275,50 @@ export const Navbar = () => {
               <DropdownMenuContent
                 align="end"
                 sideOffset={8}
-                className="w-56 z-[9999] border-2 border-primary/30 bg-slate-950/95 backdrop-blur-xl shadow-2xl shadow-primary/20 p-1.5"
+                className="w-56 z-[9999] border-2 border-primary/40 bg-slate-950 shadow-2xl shadow-primary/25 p-1.5"
               >
                 <DropdownMenuLabel className="font-normal px-2 py-2 rounded-md bg-gradient-to-br from-primary/10 to-purple-500/10 mb-1 border border-primary/20">
-                  <p className="text-[10px] text-cyan-300/70 uppercase tracking-wider font-bold">Logado como</p>
+                  <p className="text-[10px] text-cyan-300 uppercase tracking-wider font-bold">Logado como</p>
                   <p className="text-sm font-bold text-white truncate">
                     {profile?.full_name || user.email}
                   </p>
                 </DropdownMenuLabel>
-                <DropdownMenuSeparator className="bg-white/10" />
+                <DropdownMenuSeparator className="bg-white/25" />
                 <DropdownMenuItem
                   onClick={() => navigate("/dashboard")}
-                  className="cursor-pointer gap-2 rounded-md text-slate-200 focus:bg-primary/20 focus:text-white data-[highlighted]:bg-primary/20 data-[highlighted]:text-white transition-colors"
+                  className="cursor-pointer gap-2 rounded-md text-white focus:bg-primary/20 focus:text-white data-[highlighted]:bg-primary/20 data-[highlighted]:text-white transition-colors"
                 >
                   <LayoutDashboard className="h-4 w-4 text-primary" />
                   Meu Painel
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => navigate("/site")}
-                  className="cursor-pointer gap-2 rounded-md text-slate-200 focus:bg-primary/20 focus:text-white data-[highlighted]:bg-primary/20 data-[highlighted]:text-white transition-colors"
+                  className="cursor-pointer gap-2 rounded-md text-white focus:bg-primary/20 focus:text-white data-[highlighted]:bg-primary/20 data-[highlighted]:text-white transition-colors"
                 >
                   <ArrowLeft className="h-4 w-4 text-cyan-400" />
                   Página Principal
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => navigate("/dashboard/configuracoes")}
-                  className="cursor-pointer gap-2 rounded-md text-slate-200 focus:bg-primary/20 focus:text-white data-[highlighted]:bg-primary/20 data-[highlighted]:text-white transition-colors"
+                  className="cursor-pointer gap-2 rounded-md text-white focus:bg-primary/20 focus:text-white data-[highlighted]:bg-primary/20 data-[highlighted]:text-white transition-colors"
                 >
                   <Settings className="h-4 w-4 text-purple-400" />
                   Configurações
                 </DropdownMenuItem>
-                <DropdownMenuSeparator className="bg-white/10" />
+                <DropdownMenuSeparator className="bg-white/25" />
                 {/* Quick toggles submenu */}
                 <DropdownMenuSub>
-                  <DropdownMenuSubTrigger className="cursor-pointer gap-2 rounded-md text-slate-200 focus:bg-primary/20 focus:text-white data-[highlighted]:bg-primary/20 data-[highlighted]:text-white data-[state=open]:bg-primary/20 data-[state=open]:text-white transition-colors">
+                  <DropdownMenuSubTrigger className="cursor-pointer gap-2 rounded-md text-white focus:bg-primary/20 focus:text-white data-[highlighted]:bg-primary/20 data-[highlighted]:text-white data-[state=open]:bg-primary/20 data-[state=open]:text-white transition-colors">
                     <Sun className="h-4 w-4 text-yellow-400" />
                     Ajustes Rápidos
                   </DropdownMenuSubTrigger>
                   <DropdownMenuSubContent
                     sideOffset={8}
-                    className="z-[9999] border-2 border-primary/30 bg-slate-950/95 backdrop-blur-xl shadow-2xl shadow-primary/20 p-1.5"
+                    className="z-[9999] border-2 border-primary/40 bg-slate-950 shadow-2xl shadow-primary/25 p-1.5"
                   >
                     <DropdownMenuItem
                       onClick={(e) => { e.preventDefault(); toggleTheme(); }}
-                      className="cursor-pointer gap-2 rounded-md text-slate-200 focus:bg-primary/20 focus:text-white data-[highlighted]:bg-primary/20 data-[highlighted]:text-white transition-colors"
+                      className="cursor-pointer gap-2 rounded-md text-white focus:bg-primary/20 focus:text-white data-[highlighted]:bg-primary/20 data-[highlighted]:text-white transition-colors"
                     >
                       {theme === "dark" ? <Sun className="h-4 w-4 text-yellow-400" /> : <Moon className="h-4 w-4 text-blue-300" />}
                       {theme === "dark" ? "Modo Claro" : "Modo Escuro"}
@@ -328,14 +328,14 @@ export const Navbar = () => {
                         e.preventDefault();
                         setEnabled(!enabled);
                       }}
-                      className="cursor-pointer gap-2 rounded-md text-slate-200 focus:bg-primary/20 focus:text-white data-[highlighted]:bg-primary/20 data-[highlighted]:text-white transition-colors"
+                      className="cursor-pointer gap-2 rounded-md text-white focus:bg-primary/20 focus:text-white data-[highlighted]:bg-primary/20 data-[highlighted]:text-white transition-colors"
                     >
                       {enabled ? <Volume2 className="h-4 w-4 text-green-400" /> : <VolumeX className="h-4 w-4 text-slate-400" />}
                       {enabled ? "Desativar Sons" : "Ativar Sons"}
                     </DropdownMenuItem>
                   </DropdownMenuSubContent>
                 </DropdownMenuSub>
-                <DropdownMenuSeparator className="bg-white/10" />
+                <DropdownMenuSeparator className="bg-white/25" />
                 <DropdownMenuItem
                   onClick={handleLogout}
                   className="cursor-pointer gap-2 rounded-md text-red-400 focus:bg-red-500/20 focus:text-red-300 data-[highlighted]:bg-red-500/20 data-[highlighted]:text-red-300 transition-colors"

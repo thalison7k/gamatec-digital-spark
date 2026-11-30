@@ -104,7 +104,7 @@ export const PWAInstallPrompt = () => {
               onClick={handleInstall}
               disabled={installing}
               size="sm"
-              className="mt-2.5 w-full gap-2 rounded-xl font-semibold text-xs h-9"
+              className="mt-2.5 w-full gap-2 rounded-xl font-semibold text-xs h-9 bg-gradient-to-r from-primary to-accent text-white shadow-[0_0_18px_hsl(var(--primary)/0.35)] hover:opacity-95"
             >
               {installing ? (
                 <span className="animate-spin h-3.5 w-3.5 border-2 border-primary-foreground border-t-transparent rounded-full" />
